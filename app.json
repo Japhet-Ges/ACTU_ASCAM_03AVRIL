@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Ascam Mobile",
+    "slug": "ascam-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#185FA5"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ascam.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#185FA5"
+      },
+      "package": "com.ascam.mobile"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "L'application a besoin de votre position pour suivre votre trajet.",
+          "locationWhenInUsePermission": "L'application a besoin de votre position pour suivre votre trajet."
+        }
+      ],
+      "expo-sqlite"
+    ],
+    "scheme": "ascam"
+  }
+}
