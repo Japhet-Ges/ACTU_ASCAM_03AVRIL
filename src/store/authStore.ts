@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
-import { MOCK_USERS } from '../mocks/mockData';
+import { apiLogin } from '../services/api.service';
+import { setToken } from './tokenStore';
 import type { User, UserRole } from '../types/user';
 
 export type { User, UserRole };
@@ -23,26 +24,22 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   login: async (email, password) => {
     set({ isLoading: true, error: null });
-    await new Promise((r) => setTimeout(r, 1000));
-
-    const found = MOCK_USERS.find((u) => u.email === email && password === 'demo123');
-
-    if (found) {
-      set({
-        user: found,
-        token: 'mock-jwt-token-' + found.id,
-        isLoading: false,
-      });
+    try {
+      const data = await apiLogin(email, password);
+      // Le backend renvoie { accessToken, user }
+      setToken(data.accessToken ?? null);
+      set({ user: data.user, token: data.accessToken, isLoading: false });
       return true;
+    } catch (e: any) {
+      setToken(null);
+      set({ isLoading: false, error: e?.message ?? 'Connexion impossible.' });
+      return false;
     }
-
-    set({
-      isLoading: false,
-      error: 'Courriel ou mot de passe invalide.',
-    });
-    return false;
   },
 
-  logout: () => set({ user: null, token: null }),
+  logout: () => {
+    setToken(null);
+    set({ user: null, token: null });
+  },
   clearError: () => set({ error: null }),
 }));

@@ -5,6 +5,14 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NetworkStatusProvider } from './src/hooks/useNetworkStatus';
 import { initGpsDb } from './src/local-db/gpsDb';
 import { RootNavigator } from './src/navigation/RootNavigator';
+import { useNotifications } from './src/hooks/useNotifications';
+import { usePlansSocket } from './src/hooks/usePlansSocket';
+
+function AppContent() {
+  useNotifications();
+  usePlansSocket();
+  return <RootNavigator />;
+}
 
 export default function App() {
   useEffect(() => {
@@ -15,7 +23,7 @@ export default function App() {
     <SafeAreaProvider>
       <NetworkStatusProvider>
         <StatusBar style="dark" />
-        <RootNavigator />
+        <AppContent />
       </NetworkStatusProvider>
     </SafeAreaProvider>
   );

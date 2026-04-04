@@ -1,6 +1,7 @@
 import * as Location from 'expo-location';
 
 import { getPendingCount, insertGpsPoint } from '../local-db/gpsDb';
+import { apiSendGpsPoint } from './api.service';
 
 export type GpsPoint = {
   latitude: number;
@@ -69,6 +70,15 @@ export async function startTracking(
         _onPoint?.(point, pending);
 
         if (_isOnline) {
+          void apiSendGpsPoint({
+            planId: _planId,
+            latitude: point.latitude,
+            longitude: point.longitude,
+            accuracy: point.accuracy,
+            time: point.timestamp,
+          }).catch(() => {
+            // en cas d'échec, le point reste en base locale et sera synchronisé plus tard
+          });
           _onStatus?.('active');
         } else {
           _onStatus?.('offline');

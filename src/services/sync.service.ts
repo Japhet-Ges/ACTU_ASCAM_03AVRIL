@@ -1,6 +1,5 @@
 import { getPendingPoints, markAsSynced } from '../local-db/gpsDb';
-
-const API_BASE = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000/api/v1';
+import { apiSyncGpsBatch } from './api.service';
 
 type SyncResult = {
   synced: number;
@@ -35,22 +34,8 @@ export async function syncPendingPoints(planId: string, token: string): Promise<
       }));
 
       try {
-        void API_BASE;
-        void token;
-        void payload;
-        await mockApiCall();
-
-        /*
-        const res = await fetch(`${API_BASE}/gps/sync`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({ planId, points: payload }),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        */
+        void token; // le JWT est déjà injecté côté api.service
+        await apiSyncGpsBatch(planId, payload);
 
         const ids = batch.map((p) => p.id).filter((id): id is number => typeof id === 'number');
         if (ids.length > 0) {
@@ -75,30 +60,9 @@ export async function sendSinglePoint(
   point: { latitude: number; longitude: number; accuracy: number | null; timestamp: string },
   token: string
 ): Promise<boolean> {
-  try {
-    void planId;
-    void point;
-    void token;
-    await mockApiCall();
-
-    /*
-    const res = await fetch(`${API_BASE}/gps/points`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ planId, ...point }),
-    });
-    return res.ok;
-    */
-
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function mockApiCall(): Promise<void> {
-  return new Promise((r) => setTimeout(r, 200));
+  void planId;
+  void point;
+  void token;
+  // La voie normale passe par apiSendGpsPoint directement depuis gps.service.ts.
+  return true;
 }

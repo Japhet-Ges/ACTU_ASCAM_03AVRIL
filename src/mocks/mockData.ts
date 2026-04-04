@@ -1,5 +1,5 @@
-import type { User } from '../store/authStore';
-import type { Plan } from '../store/planStore';
+import { User } from '../store/authStore';
+import { Plan } from '../store/planStore';
 
 // ── Utilisateurs de test ──────────────────────────────────────────
 export const MOCK_USERS: User[] = [
@@ -46,10 +46,15 @@ export const MOCK_USERS: User[] = [
 
 // ── Plans de route de test ────────────────────────────────────────
 const now = new Date();
+const minus2h = new Date(now.getTime() - 2 * 60 * 60 * 1000).toISOString();
 const minus30m = new Date(now.getTime() - 30 * 60 * 1000).toISOString();
 const plus45m = new Date(now.getTime() + 45 * 60 * 1000).toISOString();
 const minus3d = new Date(now.getTime() - 3 * 24 * 60 * 60 * 1000).toISOString();
 const minus5d = new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000).toISOString();
+const minus7d = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString();
+const minus10d = new Date(now.getTime() - 10 * 24 * 60 * 60 * 1000).toISOString();
+const minus14d = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000).toISOString();
+const minus20d = new Date(now.getTime() - 20 * 24 * 60 * 60 * 1000).toISOString();
 
 export const MOCK_PLANS: Plan[] = [
   {
@@ -95,5 +100,66 @@ export const MOCK_PLANS: Plan[] = [
     managerPhone: '450 555-0321',
     notes: 'Zone partiellement hors réseau.',
     createdAt: minus5d,
+  },
+  {
+    id: 'plan-004',
+    userId: 'user-001',
+    origin: 'Centre de services — Brossard',
+    destination: 'Poste Beauharnois — secteur nord',
+    departureTime: minus7d,
+    expectedArrivalTime: new Date(new Date(minus7d).getTime() + 75 * 60000).toISOString(),
+    actualArrivalTime: new Date(new Date(minus7d).getTime() + 78 * 60000).toISOString(),
+    status: 'CLOSED',
+    vehicleNumber: 'VH-2248',
+    vehicleLicensePlate: 'HQ-D-114',
+    managerName: 'Louis Côté',
+    managerPhone: '450 555-0187',
+    createdAt: minus7d,
+  },
+  {
+    id: 'plan-005',
+    userId: 'user-001',
+    origin: 'Centre de services — Longueuil',
+    destination: 'Sous-station Mercier',
+    departureTime: minus10d,
+    expectedArrivalTime: new Date(new Date(minus10d).getTime() + 50 * 60000).toISOString(),
+    status: 'ALERT',
+    vehicleNumber: 'VH-2248',
+    vehicleLicensePlate: 'HQ-D-114',
+    managerName: 'Marie Bouchard',
+    managerPhone: '450 555-0321',
+    notes: 'Zone partiellement hors réseau cellulaire.',
+    createdAt: minus10d,
+  },
+  {
+    id: 'plan-006',
+    userId: 'user-001',
+    origin: 'Centre de services — Brossard',
+    destination: 'Poste Roussillon, Sainte-Catherine',
+    departureTime: minus14d,
+    expectedArrivalTime: new Date(new Date(minus14d).getTime() + 45 * 60000).toISOString(),
+    actualArrivalTime: new Date(new Date(minus14d).getTime() + 44 * 60000).toISOString(),
+    status: 'CLOSED',
+    vehicleNumber: 'VH-2248',
+    vehicleLicensePlate: 'HQ-D-114',
+    managerName: 'Marie Bouchard',
+    managerPhone: '450 555-0321',
+    createdAt: minus14d,
+  },
+  {
+    id: 'plan-007',
+    userId: 'user-001',
+    origin: 'Dépôt Saint-Hubert',
+    destination: 'Ligne 735 kV — secteur Hertel',
+    departureTime: minus20d,
+    expectedArrivalTime: new Date(new Date(minus20d).getTime() + 110 * 60000).toISOString(),
+    actualArrivalTime: new Date(new Date(minus20d).getTime() + 128 * 60000).toISOString(),
+    status: 'CLOSED',
+    vehicleNumber: 'VH-3312',
+    vehicleLicensePlate: 'HQ-D-201',
+    managerName: 'François Ouellet',
+    managerPhone: '418 555-0044',
+    notes: 'Retard dû aux conditions routières. Arrivée confirmée par l\'employé.',
+    createdAt: minus20d,
   },
 ];

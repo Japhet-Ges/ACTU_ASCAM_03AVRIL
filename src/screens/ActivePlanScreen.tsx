@@ -87,7 +87,7 @@ export function ActivePlanScreen() {
       `Vous confirmez être arrivé à :\n${activePlan.destination}`,
       [
         { text: 'Annuler', style: 'cancel' },
-        { text: 'Confirmer', onPress: () => void closePlan(activePlan.id) },
+        { text: 'Confirmer', onPress: () => closePlan(activePlan.id) },
       ]
     );
   };
@@ -102,7 +102,7 @@ export function ActivePlanScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.content}>
         <GPSStatusBar
           status={gpsStatus}
